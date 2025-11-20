@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "name": "TicTacToe",
+  "libraries": [
+    {
+      "name": "Cecs475.BoardGames.TicTacToe.Model",
+      "version": "1.0.0",
+      "publicKeyToken": "68e71c13048d452a"
+    },
+    {
+      "name": "Cecs475.BoardGames.TicTacToe.ConsoleView",
+      "version": "1.0.0",
+      "publicKeyToken": "68e71c13048d452a"
+    }
+  ],
+  "factoryClass": "Cecs475.BoardGames.TicTacToe.ConsoleView.TicTacToeConsoleFactory"
+}

@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<SignAssembly>True</SignAssembly>
+		<AssemblyOriginatorKeyFile>../../Cecs475.BoardGames.snk</AssemblyOriginatorKeyFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <None Remove="othello.json" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Content Include="othello.json">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Cecs475.BoardGames.ConsoleView\Cecs475.BoardGames.ConsoleView.csproj" />
+		<ProjectReference Include="..\Cecs475.BoardGames.Model\Cecs475.BoardGames.Model.csproj" />
+		<ProjectReference Include="..\Cecs475.BoardGames.Othello.Model\Cecs475.BoardGames.Othello.Model.csproj" />
+	</ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Copy SourceFiles="$(OutDir)\\$(AssemblyName).dll" DestinationFolder="$(SolutionDir)\\src\\Cecs475.BoardGames.ConsoleApp\\games" />
+		<Copy SourceFiles="$(OutDir)\\othello.json" DestinationFolder="$(SolutionDir)\\src\\Cecs475.BoardGames.ConsoleApp\\games" />
+	</Target>
+
+
+</Project>
